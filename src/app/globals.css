@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-sans: 'Inter';
+    --font-display: 'Plus Jakarta Sans';
+  }
   /* Fluid scale: every rem-based size (text, padding, icons) shrinks on smaller screens */
   html { font-size: 13px; }                                     /* phones */
   @media (min-width: 640px)  { html { font-size: 13.5px; } }    /* large phones / small tablets */
