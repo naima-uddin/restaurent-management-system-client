@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Fluid scale: every rem-based size (text, padding, icons) shrinks on smaller screens */
+  html { font-size: 13px; }                                     /* phones */
+  @media (min-width: 640px)  { html { font-size: 13.5px; } }    /* large phones / small tablets */
+  @media (min-width: 1024px) { html { font-size: 14px; } }      /* tablets landscape / laptops */
+  @media (min-width: 1440px) { html { font-size: 15px; } }      /* desktops */
+  @media (min-width: 1920px) { html { font-size: 16px; } }      /* large monitors */
+  @media print { html { font-size: 16px; } }
+
+  body {
+    @apply bg-[#f6f5f3] font-sans text-slate-800 antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(203 213 225) transparent;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-glow hover:from-brand-600 hover:to-brand-700; }
+  .btn-secondary { @apply btn border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50; }
+  .btn-danger { @apply btn bg-rose-600 text-white shadow-sm hover:bg-rose-700; }
+  .btn-success { @apply btn bg-gradient-to-b from-emerald-500 to-emerald-600 text-white shadow-sm hover:from-emerald-600 hover:to-emerald-700; }
+  .btn-sm { @apply rounded-lg px-2.5 py-1 text-xs; }
+
+  .input {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-100;
+  }
+  .label { @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500; }
+
+  .card { @apply rounded-xl border border-slate-200/70 bg-white p-3.5 shadow-soft sm:p-4; }
+  .card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:shadow-lift; }
+
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ring-1 ring-inset; }
+
+  .table-base { @apply w-full text-left text-sm; }
+  .table-base th { @apply border-b border-slate-200 bg-slate-50/80 px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500; }
+  .table-base td { @apply border-b border-slate-100 px-3 py-2 align-middle; }
+  .table-base tbody tr { @apply transition-colors hover:bg-brand-50/40; }
+  .table-base tbody tr:last-child td { @apply border-b-0; }
+
+  .chip { @apply rounded-full border px-3 py-1 text-xs font-semibold transition; }
+  .chip-on { @apply chip border-transparent bg-ink-800 text-white shadow-sm; }
+  .chip-off { @apply chip border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900; }
+
+  .section-title { @apply font-display text-base font-semibold text-slate-900; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
+
+/* Prevent iOS Safari auto-zoom when focusing inputs on phones */
+@media (max-width: 639px) {
+  .input, select, textarea { font-size: 16px; }
+}
